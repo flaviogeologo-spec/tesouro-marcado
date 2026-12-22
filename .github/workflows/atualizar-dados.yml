@@ -27,6 +27,7 @@ jobs:
           path: dados
       - name: Coletar cotações do Tesouro
         id: market
+        if: github.event_name == 'workflow_dispatch'
         continue-on-error: true
         run: node app/collectors/update.mjs dados market-history
       - name: Coletar IPCA do IBGE
